@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love is in the Air</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: 
+                linear-gradient(rgba(255, 182, 193, 0.3), rgba(255, 192, 203, 0.3)),
+                url('https://picsum.photos/1920/1080?random=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            max-height: 100vh;
+            height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-text {
+            font-size: clamp(2rem, 8vw, 6rem);
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            z-index: 20;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Heart animations */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart::before {
+            content: '♥';
+            position: absolute;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Floating hearts */
+        .floating-heart {
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Falling hearts */
+        .falling-heart {
+            animation: fallDown 8s linear infinite;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Orbiting hearts */
+        .orbiting-heart {
+            animation: orbit 10s linear infinite;
+        }
+
+        @keyframes orbit {
+            0% {
+                transform: rotate(0deg) translateX(200px) rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg) translateX(200px) rotate(-360deg);
+            }
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 12px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .main-text {
+                font-size: clamp(1.5rem, 6vw, 4rem);
+                padding: 0 20px;
+            }
+            
+            .heart {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-text {
+                font-size: clamp(1.2rem, 5vw, 3rem);
+            }
+            
+            .heart {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-text">Love is in the air</h1>
+    </div>
+
+    <script>
+        // Create dynamic heart particles
+        function createHeart(type, className) {
+            const heart = document.createElement('div');
+            heart.className = `heart ${className}`;
+            
+            // Random positioning
+            const x = Math.random() * window.innerWidth;
+            const y = type === 'floating' ? window.innerHeight + 50 : -50;
+            
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+            
+            // Random size - more variety
+            const size = Math.random() * 30 + 8;
+            heart.style.fontSize = size + 'px';
+            
+            // More color variations
+            const colors = ['#ff69b4', '#ff1493', '#ffc0cb', '#ffb6c1', '#ffa0b4', '#ff6b9d', '#ff8fab', '#ff9ec7', '#ffb3d1'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Random animation delay
+            const delay = Math.random() * 3;
+            heart.style.animationDelay = delay + 's';
+            
+            // Random animation duration
+            const duration = Math.random() * 4 + 3;
+            heart.style.animationDuration = duration + 's';
+            
+            // Random rotation
+            const rotation = Math.random() * 360;
+            heart.style.transform = `rotate(${rotation}deg)`;
+            
+            document.body.appendChild(heart);
+            
+            // Remove heart after animation
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, (duration + delay) * 1000);
+        }
+
+        // Create orbiting hearts
+        function createOrbitingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart orbiting-heart';
+            heart.style.left = '50%';
+            heart.style.top = '50%';
+            heart.style.transform = 'translate(-50%, -50%)';
+            
+            const size = Math.random() * 15 + 8;
+            heart.style.fontSize = size + 'px';
+            
+            const colors = ['#ff69b4', '#ff1493', '#ffc0cb'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 10000);
+        }
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                if (sparkle.parentNode) {
+                    sparkle.parentNode.removeChild(sparkle);
+                }
+            }, 2000);
+        }
+
+        // Start animations
+        function startAnimations() {
+            // Floating hearts from bottom - more frequent
+            setInterval(() => {
+                createHeart('floating', 'floating-heart');
+            }, 300);
+
+            // Falling hearts from top - more frequent
+            setInterval(() => {
+                createHeart('falling', 'falling-heart');
+            }, 400);
+
+            // Orbiting hearts - more frequent
+            setInterval(() => {
+                createOrbitingHeart();
+            }, 1500);
+
+            // Sparkles - more frequent
+            setInterval(() => {
+                createSparkle();
+            }, 200);
+
+            // Additional floating hearts from sides
+            setInterval(() => {
+                createHeart('floating', 'floating-heart');
+            }, 600);
+
+            // More falling hearts
+            setInterval(() => {
+                createHeart('falling', 'falling-heart');
+            }, 800);
+        }
+
+        // Start animations when page loads
+        window.addEventListener('load', startAnimations);
+
+        // Add click effect with heart burst
+        document.addEventListener('click', function(e) {
+            // Create multiple hearts in a burst pattern
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart floating-heart';
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                
+                const colors = ['#ff1493', '#ff69b4', '#ffc0cb', '#ff6b9d'];
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random direction for burst effect
+                const angle = (i / 8) * 360;
+                const distance = Math.random() * 100 + 50;
+                const x = Math.cos(angle * Math.PI / 180) * distance;
+                const y = Math.sin(angle * Math.PI / 180) * distance;
+                
+                heart.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`;
+                heart.style.animationDuration = '2s';
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, 2000);
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            // Clear existing hearts to prevent overflow
+            const hearts = document.querySelectorAll('.heart, .sparkle');
+            hearts.forEach(heart => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
